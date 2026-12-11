@@ -27,13 +27,17 @@ For repeatable output, pass `seed:` to `.random(top:seed:)` or `.random(probabil
 
 ## What resolving fetches
 
-Resolving a package that depends on this package (by path) and on AnyLanguageModel, with an empty
-SwiftPM cache and no git-lfs on the PATH (2026-11-07, macOS 27.0, Xcode 27.0 (27A266a), Swift 6.4):
+swift-litert-lm 0.4.0 fetches two runtime archives from the LiteRT-LM v0.20.1 GitHub release.
+`CLiteRTLM.xcframework.zip` (iOS) is 94,535,275 bytes and
+`CLiteRTLM_mac.xcframework.zip` (macOS) is 46,546,025 bytes.
+
+The other downloads were measured with swift-litert-lm 0.3.0 and AnyLanguageModel 1.2.0: resolving a package that depended
+on this package (by path) and on AnyLanguageModel, with an empty SwiftPM cache and no git-lfs on the
+PATH (2026-11-07, macOS 27.0, Xcode 27.0 (27A266a), Swift 6.4), fetched:
 
 | What | From | Size |
 |---|---|---|
 | 7 git repositories: swift-syntax, swift-collections, AnyLanguageModel, swift-litert-lm, swift-http-types, JSONSchema, EventSource | GitHub | 72.0 MB (swift-syntax 41.5 MB, swift-collections 22.5 MB) |
-| The LiteRT-LM v0.19.0 runtime: `CLiteRTLM.xcframework.zip` (iOS) and `CLiteRTLM_mac.xcframework.zip` (macOS) | LiteRT-LM's GitHub release | 95.8 MB + 47.0 MB |
 | A swift-syntax prebuilt for macros (`swift package` only; Xcode builds swift-syntax from source) | download.swift.org | 20.1 MB |
 
 The LiteRT-LM repository itself is not cloned, so resolving needs no git-lfs. The git sizes are the
@@ -48,8 +52,8 @@ packs of the clones. A dependency by URL also clones this repository.
   dictionary. The decoded value is the same either way.
 - Constrained decoding enforces the shape, ranges and choices, not the content: a `String` property can
   come back empty.
-- topK is at most 64, the default top-k capacity of LiteRT-LM v0.19.0's GPU sampler. Past it, LiteRT-LM
-  recreates the sampler for the larger k, with GPU code that grows with k.
+- The backend caps topK at 64, the default top-k capacity of LiteRT-LM v0.19.0's GPU sampler.
+  In v0.19.0, a larger k made LiteRT-LM recreate the sampler, with GPU code that grew with k.
 - One request at a time per model file and settings; a second request waits its turn, and cancelling it
   while it waits removes it from the queue.
 - Each request starts a new LiteRT-LM conversation and sends the session's transcript as its history,
@@ -58,4 +62,4 @@ packs of the clones. A dependency by URL also clones this repository.
 
 ## Model arguments
 
-`backend:` is `.gpu` by default. `Backend` comes with this module, so it needs no extra import. On a Mac with macOS 27.0, the GPU cache for Gemma 4 E2B was 0.79 GB on 2026-11-07.
+`backend:` is `.gpu` by default. `Backend` comes with this module, so it needs no extra import. On a Mac with macOS 27.0, the GPU cache for Gemma 4 E2B was 0.79 GB on 2026-11-07 with LiteRT-LM v0.19.0.

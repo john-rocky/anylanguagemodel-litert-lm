@@ -7,7 +7,8 @@
 // `@Generable` output goes through LiteRT-LM's constrained decoding (llguidance).
 //
 // The runtime comes from swift-litert-lm, and this package follows it up to the next
-// minor version. A patch release can move LiteRT-LM: 0.3.0 runs v0.19.0, 0.3.1 v0.19.1.
+// minor version. A patch release can move LiteRT-LM: 0.3.0 ran v0.19.0, 0.3.1 v0.19.1;
+// 0.4.0 runs v0.20.1.
 
 import PackageDescription
 
@@ -22,7 +23,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/huggingface/AnyLanguageModel", from: "1.2.0"),
-    .package(url: "https://github.com/john-rocky/swift-litert-lm", .upToNextMinor(from: "0.3.0")),
+    .package(url: "https://github.com/john-rocky/swift-litert-lm", .upToNextMinor(from: "0.4.0")),
   ],
   targets: [
     .target(

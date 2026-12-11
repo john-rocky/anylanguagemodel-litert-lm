@@ -14,9 +14,11 @@ Each row is one run of this package's checks with Gemma 4 E2B (`gemma-4-E2B-it.l
 | Mac (Mac16,9) | macOS 27.0 (26A428) | v0.19.1 (0.3.1) | integration tests (commit `249fa8d`) | PASS | PASS | 3/3 | 3/3 | 6/6 | `integration.log` | 2026-11-12 |
 | Mac (Mac16,9) | macOS 27.0 (26A428) | v0.19.1 (0.3.1) | sample self-test (commit `249fa8d`) | PASS | PASS | 3/3 | 3/3 | 6/6 | `mac_selftest.log` | 2026-11-12 |
 | iPhone 18 Pro (iPhone19,2) | iOS 27.2 (24B5099f) | v0.19.1 (0.3.1) | sample self-test (commit `249fa8d`) | PASS | PASS | 3/3 | 3/3 | 6/6 | `all.log` | 2026-11-12 |
+| Mac (Mac16,9) | macOS 27.0 (26A428) | v0.20.1 (0.4.0) | integration tests | PASS | PASS | 3/3 | 3/3 | 6/6 | `integration_0.4.0.log` | 2026-12-11 |
+| iPhone 18 Pro (iPhone19,2) | iOS 27.2 (24B5099f) | v0.20.1 (0.4.0) | sample self-test | PASS | PASS | 3/3 | 3/3 | 6/6 | `all_0.4.0.log` | 2026-12-11 |
 
-The 2026-11-07 rows ran with AnyLanguageModel 1.2.0 and the 2026-11-12 rows with 1.3.0, the version
-`from: "1.2.0"` resolved on each day.
+The 2026-11-07 rows ran with AnyLanguageModel 1.2.0, the 2026-11-12 rows with 1.3.0 and the
+2026-12-11 rows with 1.5.0, the version `from: "1.2.0"` resolved on each day.
 
 What passes:
 
@@ -34,7 +36,9 @@ What passes:
 The types are `CafeReview`, `TripPlan` and `Stop` from `Samples/LiteRTLMDemo/Sources/Types.swift`.
 No speed is recorded here for the Mac.
 
-The iPhone 18 Pro rows are Release builds (Xcode 27.0) of the commit in their Check column. Speed on that iPhone on
+The v0.20.1 rows record no speed, and the sample self-test was not run on the Mac with v0.20.1. The v0.20.1 iPhone row is a Release build.
+
+The v0.19.0 and v0.19.1 iPhone 18 Pro rows are Release builds (Xcode 27.0) of the commit in their Check column. Speed on that iPhone on
 2026-11-07: `respond` decoded 61.1 tokens per second on the first request after the app's first launch
 (`core.log`) and 86.2 on the first request of a later launch (`all.log`); `stream` decoded 88.6
 (`core.log`) and 88.9 (`all.log`); `flat` took 1.5 s and `nested` 3.6 to 3.9 s in both runs.

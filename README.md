@@ -4,9 +4,10 @@ A Swift package that adds Gemma 4 and other `.litertlm` models, running on-devic
 [AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel), Hugging Face's drop-in replacement for Apple's Foundation Models API.
 On 2026-11-07, Gemma 4 E2B streamed its reply at 88.6 tokens per second on an iPhone 18 Pro with [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) v0.19.0.
 Google's LiteRT-LM runtime does the work, and its constrained decoding enforces your `@Generable` schema.
+Version 0.2.0 runs LiteRT-LM v0.20.1. This page gives no speed for it yet.
 
 You write the same `LanguageModelSession` and `@Generable` code, and it builds for iOS 17 and macOS 14 or later, older versions than Apple's own framework supports. I've run it on iOS 27.2 and macOS 27.0.
-On the same iPhone that day, a one-day trip plan built from nested `@Generable` types came back in 3.6 to 3.9 seconds.
+On the same iPhone that day, with v0.19.0, a one-day trip plan built from nested `@Generable` types came back in 3.6 to 3.9 seconds.
 Tools and images are not supported yet.
 
 Community package, not affiliated with Google, Apple or Hugging Face.
@@ -18,7 +19,7 @@ You need Swift 6.3 or newer. On iOS, the GPU needs a physical device and an Xcod
 ```swift
 // Package.swift
 .package(url: "https://github.com/huggingface/AnyLanguageModel", from: "1.2.0"),
-.package(url: "https://github.com/john-rocky/anylanguagemodel-litert-lm", from: "0.1.0"),
+.package(url: "https://github.com/john-rocky/anylanguagemodel-litert-lm", from: "0.2.0"),
 
 // target dependencies
 .product(name: "AnyLanguageModel", package: "AnyLanguageModel"),

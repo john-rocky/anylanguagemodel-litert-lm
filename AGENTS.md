@@ -8,8 +8,8 @@ the code.
 **What this is.** A LiteRT-LM backend for AnyLanguageModel 1.2: `LiteRTLMLanguageModel` conforms to
 `LanguageModel`, so `LanguageModelSession`, `@Generable`, `streamResponse` and `GenerationOptions`
 work unchanged. `@Generable` output goes through LiteRT-LM's constrained decoding. The runtime
-comes from [swift-litert-lm](https://github.com/john-rocky/swift-litert-lm) 0.3.x (0.3.0 runs
-LiteRT-LM v0.19.0, 0.3.1 runs v0.19.1). Community package, not affiliated with Google, Apple or Hugging Face.
+comes from [swift-litert-lm](https://github.com/john-rocky/swift-litert-lm) 0.4.x (0.4.0 runs
+LiteRT-LM v0.20.1). Community package, not affiliated with Google, Apple or Hugging Face.
 
 ## Route
 
@@ -28,17 +28,17 @@ LiteRT-LM v0.19.0, 0.3.1 runs v0.19.1). Community package, not affiliated with G
 
 ## Rules that fail on a real device when broken
 
-1. **Depend on a tagged release.** `.package(url: "https://github.com/john-rocky/anylanguagemodel-litert-lm", from: "0.1.0")`,
+1. **Depend on a tagged release.** `.package(url: "https://github.com/john-rocky/anylanguagemodel-litert-lm", from: "0.2.0")`,
    next to `.package(url: "https://github.com/huggingface/AnyLanguageModel", from: "1.2.0")`. This package
-   depends on swift-litert-lm `.upToNextMinor(from: "0.3.0")` (0.3.0 = LiteRT-LM v0.19.0, 0.3.1 = v0.19.1), so a
+   depends on swift-litert-lm `.upToNextMinor(from: "0.4.0")` (0.4.0 = LiteRT-LM v0.20.1), so a
    patch release of swift-litert-lm can move the runtime, and so can a new minor of this package.
 2. **On iOS, the Metal GPU engages only in an Xcode-signed app on a physical device.** The iOS Simulator
    runs on the CPU. Do not report simulator speed as device speed.
 3. **Do not commit or bundle the model.** `LiteRTLMLanguageModel(.gemma4_E2B)` downloads about 2.6 GB
    into `Application Support/LiteRTModels` on first use.
 4. **topK is at most 64; do not pass a larger k through LiteRTLM's `SamplerConfig` either.** LiteRT-LM
-   v0.19.0 recreates its GPU sampler for a larger k, with GPU code that grows with k. With
-   k = Int32.max a Mac test process passed 10 GB within seconds (2026-11-07, macOS 27.0).
+   v0.19.0 recreated its GPU sampler for a larger k, with GPU code that grew with k. With
+   k = Int32.max a Mac test process passed 10 GB within seconds (2026-11-07, macOS 27.0, LiteRT-LM v0.19.0).
 5. **After an error or a cancel, keep the model and the session.** Each request runs in a new
    LiteRT-LM conversation, so a failed or cancelled request does not break the next one. On a Mac
    (macOS 27.0, LiteRT-LM v0.19.0) the next request answered after each of: a missing file, three
